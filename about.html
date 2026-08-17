@@ -1,56 +1,1331 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LensCraft | About Me</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Allura&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--page-bg:linear-gradient(180deg,#040404 0%,#242424 44%,#666 100%)}
-*{box-sizing:border-box} html,body{margin:0;min-height:100%;width:100%}
-body{font-family:'Inter',sans-serif;color:#fff;background:#050505}.page{min-height:100vh;background:var(--page-bg)}
-.site-header{height:86px;display:flex;align-items:center;justify-content:space-between;padding:0 3.2% 0 1.8%;border-bottom:1px solid rgba(255,255,255,.08)}
-.brand{font-family:'Allura',cursive;font-size:34px;color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:9px}.brand svg{width:28px;height:28px}
-.nav{display:flex;align-items:center;gap:56px}.nav a{color:#fff;text-decoration:none;font-size:16px;position:relative}.nav a.active:after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:1px;background:#fff}
-.about-stage{display:grid;grid-template-columns:300px minmax(420px,560px) 390px;grid-template-areas:"left copy right" "bottom bottom bottom";justify-content:space-between;align-items:center;column-gap:5vw;row-gap:54px;padding:70px 3.5% 28px;max-width:1600px;margin:auto}
-.left-art{grid-area:left;position:relative;width:300px;height:480px}.left-art img{position:absolute;left:0;top:22px;width:300px;height:435px;object-fit:cover;object-position:center;border:1px solid rgba(255,255,255,.9);filter:grayscale(1);z-index:2}.left-art .frame{position:absolute;left:30px;top:0;width:240px;height:480px;border:2px solid #0b0b0b;z-index:3;pointer-events:none}
-.center-copy{grid-area:copy;text-align:center;align-self:center}.center-copy h1{margin:0 0 28px;font-size:28px;line-height:1.1;font-weight:700}.center-copy p{margin:0 auto;max-width:550px;font-size:19px;line-height:1.65;font-weight:400}
-.right-art{grid-area:right;position:relative;width:390px;height:470px;justify-self:end}.right-art .back-one{position:absolute;right:0;top:0;width:330px;height:410px;background:#dedede}.right-art .back-two{position:absolute;right:-30px;top:90px;width:330px;height:380px;background:#dedede}.right-art img{position:absolute;right:35px;top:35px;width:330px;height:390px;object-fit:cover;object-position:center;z-index:2;border:1px solid rgba(255,255,255,.75)}
-.about-bottom{grid-area:bottom;margin:0 auto;max-width:1450px;text-align:center;font-size:18px;line-height:1.65;padding:0 20px}
-.site-footer{text-align:center;padding:6px 0 26px}.site-footer:before{content:"Follow Me:";display:block;font-size:18px;margin-bottom:14px}.socials{display:flex;justify-content:center;gap:22px;margin-bottom:15px}.socials a{color:#fff;display:inline-flex;text-decoration:none}.socials svg{width:22px;height:22px}.site-footer p{margin:0;font-size:14px}
-@media(max-width:1200px){.nav{gap:32px}.about-stage{grid-template-columns:260px minmax(340px,1fr) 330px;column-gap:3vw}.left-art{width:260px;height:430px}.left-art img{width:260px;height:390px}.left-art .frame{left:26px;width:210px;height:430px}.right-art{width:330px;height:420px}.right-art .back-one,.right-art .back-two,.right-art img{width:285px}.right-art .back-one{height:365px}.right-art .back-two{height:340px}.right-art img{height:345px}.center-copy p{font-size:17px}}
-@media(max-width:900px){.site-header{height:auto;padding:20px 24px;gap:20px}.nav{gap:20px;flex-wrap:wrap;justify-content:flex-end}.nav a{font-size:14px}.about-stage{grid-template-columns:1fr;grid-template-areas:"left" "copy" "right" "bottom";justify-items:center;padding:50px 24px 25px;row-gap:42px}.left-art{justify-self:center}.center-copy{max-width:620px}.right-art{justify-self:center}.about-bottom{font-size:17px}.site-footer{padding-bottom:30px}}
-@media(max-width:560px){.site-header{flex-direction:column}.nav{justify-content:center}.brand{font-size:31px}.center-copy h1{font-size:24px}.center-copy p{font-size:16px;line-height:1.6}.about-bottom{font-size:15px}.right-art{width:300px;height:390px}.right-art .back-one,.right-art .back-two,.right-art img{width:260px}.right-art .back-one{height:330px}.right-art .back-two{right:-8px;top:70px;height:315px}.right-art img{right:22px;top:25px;height:315px}}
-</style>
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>LensCraft | About Me</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Allura&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Bootstrap -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  >
+
+  <style>
+
+    :root {
+      --page-bg:
+        linear-gradient(
+          180deg,
+          #040404 0%,
+          #242424 44%,
+          #666 100%
+        );
+    }
+
+
+    /* =====================================
+       RESET
+    ===================================== */
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100%;
+      margin: 0;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      color: #fff;
+      background: #050505;
+      overflow-x: hidden;
+    }
+
+
+    .page {
+      width: 100%;
+      min-height: 100vh;
+
+      display: flex;
+      flex-direction: column;
+
+      background: var(--page-bg);
+    }
+
+
+
+    /* =====================================
+       HEADER
+    ===================================== */
+
+    .site-header {
+
+      position: relative;
+
+      z-index: 1000;
+
+      min-height: 86px;
+
+      display: flex;
+
+      align-items: center;
+
+      padding:
+
+        0
+        3.2%
+        0
+        1.8%;
+
+      background: rgba(0, 0, 0, 0.18);
+
+      border-bottom:
+        1px solid rgba(255,255,255,.08);
+
+    }
+
+
+    .site-header .navbar {
+
+      width: 100%;
+
+      padding: 0;
+
+    }
+
+
+    .site-header .container-fluid {
+
+      padding: 0;
+
+    }
+
+
+
+    /* LensCraft */
+
+    .brand {
+
+      display: inline-flex;
+
+      align-items: center;
+
+      gap: 9px;
+
+      margin: 0;
+
+      padding: 0;
+
+      font-family: "Allura", cursive;
+
+      font-size: 34px;
+
+      font-weight: 400;
+
+      color: #fff !important;
+
+      text-decoration: none;
+
+      line-height: 1;
+
+    }
+
+
+    .brand svg {
+
+      width: 28px;
+
+      height: 28px;
+
+      flex-shrink: 0;
+
+    }
+
+
+
+    /* Desktop links */
+
+    .navbar-nav {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 48px;
+
+    }
+
+
+    .navbar-nav .nav-link {
+
+      position: relative;
+
+      padding:
+
+        8px
+        0 !important;
+
+      font-family: "Inter", sans-serif;
+
+      font-size: 16px;
+
+      font-weight: 400;
+
+      color: rgba(255,255,255,.8) !important;
+
+      text-decoration: none;
+
+    }
+
+
+    .navbar-nav .nav-link:hover {
+
+      color: #fff !important;
+
+    }
+
+
+    .navbar-nav .nav-link.active {
+
+      color: #fff !important;
+
+    }
+
+
+    .navbar-nav .nav-link.active::after {
+
+      content: "";
+
+      position: absolute;
+
+      left: 0;
+
+      right: 0;
+
+      bottom: 2px;
+
+      height: 1px;
+
+      background: #fff;
+
+    }
+
+
+
+    /* Hamburger */
+
+    .navbar-toggler {
+
+      border:
+
+        1px solid
+        rgba(255,255,255,.22);
+
+      min-width: 46px;
+
+      min-height: 42px;
+
+    }
+
+
+    .navbar-toggler:focus {
+
+      box-shadow: none;
+
+    }
+
+
+
+    /* =====================================
+       ABOUT MAIN SECTION
+    ===================================== */
+
+    .about-stage {
+
+      width: 100%;
+
+      max-width: 1500px;
+
+      margin: 0 auto;
+
+      display: grid;
+
+      grid-template-columns:
+        300px
+        minmax(420px, 560px)
+        390px;
+
+      grid-template-areas:
+        "left copy right"
+        "bottom bottom bottom";
+
+      justify-content: space-between;
+
+      align-items: center;
+
+      column-gap: 70px;
+
+      row-gap: 48px;
+
+      padding:
+
+        70px
+        35px
+        25px;
+
+    }
+
+
+
+    /* =====================================
+       LEFT PORTRAIT
+    ===================================== */
+
+    .left-art {
+
+      grid-area: left;
+
+      position: relative;
+
+      width: 300px;
+
+      height: 470px;
+
+      justify-self: start;
+
+    }
+
+
+    .left-art img {
+
+      position: absolute;
+
+      left: 0;
+
+      top: 24px;
+
+      width: 300px;
+
+      height: 420px;
+
+      object-fit: cover;
+
+      object-position: center;
+
+      filter: grayscale(100%);
+
+      border:
+
+        1px solid
+        rgba(255,255,255,.9);
+
+      z-index: 1;
+
+    }
+
+
+    .left-art .frame {
+
+      position: absolute;
+
+      left: 30px;
+
+      top: 0;
+
+      width: 240px;
+
+      height: 470px;
+
+      border: 2px solid #111;
+
+      z-index: 2;
+
+      pointer-events: none;
+
+    }
+
+
+
+    /* =====================================
+       CENTER COPY
+    ===================================== */
+
+    .center-copy {
+
+      grid-area: copy;
+
+      width: 100%;
+
+      align-self: center;
+
+      text-align: center;
+
+    }
+
+
+    .center-copy h1 {
+
+      margin:
+
+        0
+        0
+        28px;
+
+      font-family: "Inter", sans-serif;
+
+      font-size: 28px;
+
+      font-weight: 700;
+
+      line-height: 1.1;
+
+      color: #fff;
+
+    }
+
+
+    .center-copy p {
+
+      max-width: 550px;
+
+      margin: 0 auto;
+
+      font-size: 18px;
+
+      font-weight: 400;
+
+      line-height: 1.6;
+
+      color: #fff;
+
+    }
+
+
+
+    /* =====================================
+       RIGHT IMAGE
+    ===================================== */
+
+    .right-art {
+
+      grid-area: right;
+
+      position: relative;
+
+      width: 390px;
+
+      height: 460px;
+
+      justify-self: end;
+
+    }
+
+
+    .right-art .back-one {
+
+      position: absolute;
+
+      right: 0;
+
+      top: 0;
+
+      width: 330px;
+
+      height: 400px;
+
+      background: #dedede;
+
+    }
+
+
+    .right-art .back-two {
+
+      position: absolute;
+
+      right: -26px;
+
+      top: 88px;
+
+      width: 330px;
+
+      height: 360px;
+
+      background: #dedede;
+
+    }
+
+
+    .right-art img {
+
+      position: absolute;
+
+      right: 35px;
+
+      top: 35px;
+
+      width: 330px;
+
+      height: 375px;
+
+      object-fit: cover;
+
+      object-position: center;
+
+      border:
+
+        1px solid
+        rgba(255,255,255,.75);
+
+      z-index: 2;
+
+    }
+
+
+
+    /* =====================================
+       BOTTOM PARAGRAPH
+    ===================================== */
+
+    .about-bottom {
+
+      grid-area: bottom;
+
+      width: 100%;
+
+      max-width: 1400px;
+
+      margin: 0 auto;
+
+      padding:
+
+        0
+        20px;
+
+      text-align: center;
+
+      font-size: 17px;
+
+      line-height: 1.6;
+
+      color: #fff;
+
+    }
+
+
+
+    /* =====================================
+       FOOTER
+    ===================================== */
+
+    .site-footer {
+
+      margin-top: auto;
+
+      padding:
+
+        12px
+        0
+        28px;
+
+      text-align: center;
+
+    }
+
+
+    .site-footer::before {
+
+      content: "Follow Me:";
+
+      display: block;
+
+      margin-bottom: 14px;
+
+      font-size: 18px;
+
+    }
+
+
+    .socials {
+
+      display: flex;
+
+      justify-content: center;
+
+      align-items: center;
+
+      gap: 22px;
+
+      margin-bottom: 15px;
+
+    }
+
+
+    .socials a {
+
+      display: inline-flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      color: #fff;
+
+      text-decoration: none;
+
+    }
+
+
+    .socials svg {
+
+      width: 22px;
+
+      height: 22px;
+
+    }
+
+
+    .site-footer p {
+
+      margin: 0;
+
+      font-size: 14px;
+
+    }
+
+
+
+    /* =====================================
+       TABLET
+    ===================================== */
+
+    @media (max-width: 1200px) {
+
+      .navbar-nav {
+
+        gap: 30px;
+
+      }
+
+
+      .about-stage {
+
+        grid-template-columns:
+          250px
+          minmax(330px, 1fr)
+          310px;
+
+        column-gap: 35px;
+
+        padding-left: 25px;
+
+        padding-right: 25px;
+
+      }
+
+
+      .left-art {
+
+        width: 250px;
+
+        height: 410px;
+
+      }
+
+
+      .left-art img {
+
+        width: 250px;
+
+        height: 365px;
+
+      }
+
+
+      .left-art .frame {
+
+        left: 24px;
+
+        width: 205px;
+
+        height: 410px;
+
+      }
+
+
+      .right-art {
+
+        width: 310px;
+
+        height: 410px;
+
+      }
+
+
+      .right-art img,
+      .right-art .back-one,
+      .right-art .back-two {
+
+        width: 270px;
+
+      }
+
+
+      .right-art img {
+
+        height: 330px;
+
+      }
+
+
+      .right-art .back-one {
+
+        height: 350px;
+
+      }
+
+
+      .right-art .back-two {
+
+        height: 320px;
+
+      }
+
+
+      .center-copy p {
+
+        font-size: 16px;
+
+      }
+
+    }
+
+
+
+    /* =====================================
+       MOBILE NAV + ABOUT
+    ===================================== */
+
+    @media (max-width: 767.98px) {
+
+      .site-header {
+
+        min-height: auto;
+
+        padding:
+
+          18px
+          20px;
+
+      }
+
+
+      .navbar-collapse {
+
+        width: 100%;
+
+        margin-top: 15px;
+
+        padding:
+
+          15px
+          0;
+
+        background: rgba(0,0,0,.96);
+
+      }
+
+
+      .navbar-nav {
+
+        width: 100%;
+
+        flex-direction: column;
+
+        gap: 0;
+
+      }
+
+
+      .navbar-nav .nav-item {
+
+        width: 100%;
+
+      }
+
+
+      .navbar-nav .nav-link {
+
+        width: 100%;
+
+        padding:
+
+          12px
+          0 !important;
+
+        text-align: center;
+
+      }
+
+
+      .navbar-nav .nav-link.active::after {
+
+        left: 44%;
+
+        right: 44%;
+
+        bottom: 7px;
+
+      }
+
+
+
+      /* About stacking */
+
+      .about-stage {
+
+        display: flex;
+
+        flex-direction: column;
+
+        align-items: center;
+
+        gap: 42px;
+
+        padding:
+
+          45px
+          22px
+          30px;
+
+      }
+
+
+      .left-art {
+
+        width: 280px;
+
+        height: 440px;
+
+        margin: 0 auto;
+
+      }
+
+
+      .left-art img {
+
+        width: 280px;
+
+        height: 400px;
+
+      }
+
+
+      .left-art .frame {
+
+        left: 28px;
+
+        width: 225px;
+
+        height: 440px;
+
+      }
+
+
+      .center-copy {
+
+        width: 100%;
+
+        max-width: 620px;
+
+      }
+
+
+      .center-copy h1 {
+
+        font-size: 24px;
+
+      }
+
+
+      .center-copy p {
+
+        font-size: 16px;
+
+        line-height: 1.55;
+
+      }
+
+
+      .right-art {
+
+        width: 300px;
+
+        height: 390px;
+
+        margin: 0 auto;
+
+      }
+
+
+      .right-art img,
+      .right-art .back-one,
+      .right-art .back-two {
+
+        width: 260px;
+
+      }
+
+
+      .right-art img {
+
+        right: 22px;
+
+        top: 25px;
+
+        height: 315px;
+
+      }
+
+
+      .right-art .back-one {
+
+        height: 330px;
+
+      }
+
+
+      .right-art .back-two {
+
+        right: -8px;
+
+        top: 70px;
+
+        height: 315px;
+
+      }
+
+
+      .about-bottom {
+
+        padding: 0;
+
+        font-size: 15px;
+
+      }
+
+
+      .site-footer {
+
+        padding-top: 20px;
+
+      }
+
+    }
+
+
+
+    /* =====================================
+       SMALL MOBILE
+    ===================================== */
+
+    @media (max-width: 420px) {
+
+      .brand {
+
+        font-size: 30px;
+
+      }
+
+
+      .left-art {
+
+        width: 250px;
+
+        height: 400px;
+
+      }
+
+
+      .left-art img {
+
+        width: 250px;
+
+        height: 360px;
+
+      }
+
+
+      .left-art .frame {
+
+        left: 25px;
+
+        width: 200px;
+
+        height: 400px;
+
+      }
+
+
+      .right-art {
+
+        width: 280px;
+
+      }
+
+
+      .right-art img,
+      .right-art .back-one,
+      .right-art .back-two {
+
+        width: 245px;
+
+      }
+
+    }
+
+  </style>
+
 </head>
+
+
 <body>
+
 <div class="page">
-<header class="site-header">
-<a class="brand" href="index.html"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3c1.5 0 2 1 3 2h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h3c1-1 1.5-2 3-2Z" stroke="currentColor" stroke-width="1.35"/><circle cx="12" cy="13" r="4" stroke="currentColor" stroke-width="1.35"/></svg>LensCraft</a>
-<nav class="nav">
-<a href="index.html">Home</a>
-<a class="active" href="about.html">About Me</a>
-<a href="portfolio.html">Portfolio</a>
-<a href="pricing.html">pricing</a>
-<a href="contact.html">Contact</a>
-</nav>
-</header>
-<main class="about-stage">
-<div class="left-art"><img src="assets/images/Frame 3304.jpg" alt="Monochrome portrait with wide hat"><span class="frame"></span></div>
-<div class="center-copy"><h1>ABOUT ME</h1><p>Lorem ipsum dolor sit amet. Amet mil mi, arcus leo vitae placerat tristique. Rhoncus diam, posuere bibendum nunc ultricies mi eget. Integer interdum semper massa non convallis eu sed senectus scelerisque dignissim ornare. Etiam pharetra enim lectus urna quis eget phasellus pharetra egestas suspendisse.</p></div>
-<div class="right-art"><span class="back-one"></span><span class="back-two"></span><img src="assets/images/Rectangle 307.jpg" alt="Bride holding flowers outdoors"></div>
-<p class="about-bottom">Nunc sed sit ut, mi leo libero pharetra rhoncus. Suspendisse venenatis imperdiet vulputate at, mi rhoncus diam. Pellentesque sem natoque metus feugiat fermentum amet phasellus vitae proin aliquet ac eu pretium egestas sed. Consectetur adipiscing elit.</p>
-</main>
-<footer class="site-footer">
-<div class="socials">
-<a href="#" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.4"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></svg></a>
-<a href="#" aria-label="Twitter"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M22 5.9c-.7.3-1.5.6-2.3.7a4 4 0 0 0 1.8-2.2 8 8 0 0 1-2.5 1 4 4 0 0 0-6.9 3.6A11.4 11.4 0 0 1 3.8 4.6a4 4 0 0 0 1.2 5.3c-.6 0-1.2-.2-1.7-.5v.1a4 4 0 0 0 3.2 3.9 4 4 0 0 1-1.8.1 4 4 0 0 0 3.7 2.8A8 8 0 0 1 2 17.9a11.3 11.3 0 0 0 6.1 1.8c7.3 0 11.3-6 11.3-11.3v-.5c.8-.6 1.4-1.3 2-2.1Z" stroke="currentColor" stroke-width="1"/></svg></a>
-<a href="#" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.4"/><path d="M14 8.5h-1.5c-.6 0-1 .5-1 1.1V11h2.4l-.3 2.3h-2.1V19h-2.3v-5.7H7.5V11h1.7V9.3C9.2 7.5 10.4 6.5 12 6.5h2v2Z" fill="currentColor"/></svg></a>
+
+
+  <!-- =====================================
+       HEADER
+  ====================================== -->
+
+  <header class="site-header">
+
+    <nav class="navbar navbar-expand-md navbar-dark w-100">
+
+      <div class="container-fluid">
+
+
+        <!-- BRAND -->
+
+        <a class="navbar-brand brand"
+           href="index.html">
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true">
+
+            <path
+              d="M12 3c1.5 0 2 1 3 2h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h3c1-1 1.5-2 3-2Z"
+              stroke="currentColor"
+              stroke-width="1.35"
+            />
+
+            <circle
+              cx="12"
+              cy="13"
+              r="4"
+              stroke="currentColor"
+              stroke-width="1.35"
+            />
+
+          </svg>
+
+          LensCraft
+
+        </a>
+
+
+
+        <!-- MOBILE BUTTON -->
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNav"
+          aria-controls="mainNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation">
+
+          <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+
+
+        <!-- NAV LINKS -->
+
+        <div
+          class="collapse navbar-collapse justify-content-end"
+          id="mainNav">
+
+          <ul class="navbar-nav align-items-md-center">
+
+            <li class="nav-item">
+              <a class="nav-link"
+                 href="index.html">
+                Home
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link active"
+                 href="about.html">
+                About Me
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link"
+                 href="portfolio.html">
+                Portfolio
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link"
+                 href="pricing.html">
+                pricing
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link"
+                 href="contact.html">
+                Contact
+              </a>
+            </li>
+
+          </ul>
+
+        </div>
+
+      </div>
+
+    </nav>
+
+  </header>
+
+
+
+  <!-- =====================================
+       ABOUT
+  ====================================== -->
+
+  <main class="about-stage">
+
+
+    <!-- LEFT -->
+
+    <div class="left-art">
+
+      <img
+        src="assets/images/Frame 3304.jpg"
+        alt="Monochrome portrait with wide hat"
+      >
+
+      <span class="frame"></span>
+
+    </div>
+
+
+
+    <!-- CENTER -->
+
+    <div class="center-copy">
+
+      <h1>
+        ABOUT ME
+      </h1>
+
+      <p>
+        Lorem ipsum dolor sit amet. Amet mil mi,
+        arcus leo vitae placerat tristique.
+        Rhoncus diam, posuere bibendum nunc
+        ultricies mi eget. Integer interdum semper
+        massa non convallis eu sed senectus
+        scelerisque dignissim ornare. Etiam
+        pharetra enim lectus urna quis eget
+        phasellus pharetra egestas suspendisse.
+      </p>
+
+    </div>
+
+
+
+    <!-- RIGHT -->
+
+    <div class="right-art">
+
+      <span class="back-one"></span>
+
+      <span class="back-two"></span>
+
+      <img
+        src="assets/images/Rectangle 307.jpg"
+        alt="Bride holding flowers outdoors"
+      >
+
+    </div>
+
+
+
+    <!-- BOTTOM DESCRIPTION -->
+
+    <p class="about-bottom">
+
+      Nunc sed sit ut, mi leo libero pharetra rhoncus.
+      Suspendisse venenatis imperdiet vulputate at,
+      mi rhoncus diam. Pellentesque sem natoque metus
+      feugiat fermentum amet phasellus vitae proin
+      aliquet ac eu pretium egestas sed.
+      Consectetur adipiscing elit.
+
+    </p>
+
+  </main>
+
+
+
+  <!-- =====================================
+       FOOTER
+  ====================================== -->
+
+  <footer class="site-footer">
+
+
+    <div class="socials">
+
+
+      <!-- Instagram -->
+
+      <a href="#"
+         aria-label="Instagram">
+
+        <svg
+          viewBox="0 0 24 24"
+          fill="none">
+
+          <rect
+            x="2"
+            y="2"
+            width="20"
+            height="20"
+            rx="5"
+            stroke="currentColor"
+            stroke-width="1.4"
+          />
+
+          <circle
+            cx="12"
+            cy="12"
+            r="4.2"
+            stroke="currentColor"
+            stroke-width="1.4"
+          />
+
+          <circle
+            cx="17.4"
+            cy="6.6"
+            r="1.1"
+            fill="currentColor"
+          />
+
+        </svg>
+
+      </a>
+
+
+
+      <!-- Twitter -->
+
+      <a href="#"
+         aria-label="Twitter">
+
+        <svg
+          viewBox="0 0 24 24"
+          fill="none">
+
+          <path
+            d="M22 5.9c-.7.3-1.5.6-2.3.7a4 4 0 0 0 1.8-2.2 8 8 0 0 1-2.5 1 4 4 0 0 0-6.9 3.6A11.4 11.4 0 0 1 3.8 4.6a4 4 0 0 0 1.2 5.3c-.6 0-1.2-.2-1.7-.5v.1a4 4 0 0 0 3.2 3.9 4 4 0 0 1-1.8.1 4 4 0 0 0 3.7 2.8A8 8 0 0 1 2 17.9a11.3 11.3 0 0 0 6.1 1.8c7.3 0 11.3-6 11.3-11.3v-.5c.8-.6 1.4-1.3 2-2.1Z"
+            stroke="currentColor"
+            stroke-width="1"
+          />
+
+        </svg>
+
+      </a>
+
+
+
+      <!-- Facebook -->
+
+      <a href="#"
+         aria-label="Facebook">
+
+        <svg
+          viewBox="0 0 24 24"
+          fill="none">
+
+          <circle
+            cx="12"
+            cy="12"
+            r="10"
+            stroke="currentColor"
+            stroke-width="1.4"
+          />
+
+          <path
+            d="M14 8.5h-1.5c-.6 0-1 .5-1 1.1V11h2.4l-.3 2.3h-2.1V19h-2.3v-5.7H7.5V11h1.7V9.3C9.2 7.5 10.4 6.5 12 6.5h2v2Z"
+            fill="currentColor"
+          />
+
+        </svg>
+
+      </a>
+
+
+    </div>
+
+
+    <p>
+      @2024 Capture. All rights reserved.
+    </p>
+
+
+  </footer>
+
+
 </div>
-<p>@2024 Capture. All rights reserved.</p>
-</footer>
-</div>
+
+
+<!-- Bootstrap JavaScript -->
+
+<script
+  src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+
 </body>
+
 </html>

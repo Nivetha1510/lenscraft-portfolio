@@ -160,12 +160,21 @@ img{max-width:100%}
   .band-grid{grid-template-columns:1fr;grid-auto-rows:230px}
 }
 
-/* Minimal Bootstrap-compatible fallbacks so the design also previews without CDN. */
+/* Bootstrap-compatible helpers. Do not force navbar-collapse display; Bootstrap manages collapse/show states. */
 .container-fluid{width:100%;margin-left:auto;margin-right:auto}.container{width:min(100% - 48px,1120px);margin-left:auto;margin-right:auto}
-.navbar{display:flex;align-items:center}.navbar>.container-fluid{display:flex;align-items:center;justify-content:space-between}.navbar-brand{text-decoration:none}.navbar-collapse{display:flex!important;justify-content:flex-end}.navbar-nav{display:flex;flex-direction:row;list-style:none;margin:0;padding:0}.nav-link{text-decoration:none}.navbar-toggler{display:none}
+.navbar{width:100%;display:flex;align-items:center}.navbar>.container-fluid{display:flex;align-items:center;justify-content:space-between}.navbar-brand{text-decoration:none}.navbar-collapse{justify-content:flex-end}.navbar-nav{display:flex;flex-direction:row;align-items:center;list-style:none;margin:0;padding:0}.nav-link{text-decoration:none}
 .row{display:flex;flex-wrap:wrap}.g-5{gap:3rem}.col-lg-6{width:50%}.col-lg-5{width:41.6667%}.offset-lg-1{margin-left:8.3333%}
 .mb-4{margin-bottom:1.5rem}.d-none{display:none!important}
-@media(max-width:991.98px){.navbar-collapse{display:none!important}.navbar-toggler{display:flex}.row{display:block}.col-lg-6,.col-lg-5{width:100%}.offset-lg-1{margin-left:0}.g-5{gap:0}}
+@media(max-width:991.98px){.row{display:block}.col-lg-6,.col-lg-5{width:100%}.offset-lg-1{margin-left:0}.g-5{gap:0}}
+
+/* Mobile Bootstrap navbar behavior for navbar-expand-md (below 768px). */
+@media(max-width:767.98px){
+  .navbar>.container-fluid{flex-wrap:wrap}
+  .navbar-collapse{width:100%;margin-top:12px;background:rgba(0,0,0,.95);padding:15px 20px}
+  .navbar-nav{width:100%;flex-direction:column;align-items:center;gap:0!important}
+  .navbar-nav .nav-item{width:100%}
+  .navbar-nav .nav-link{width:100%;padding:12px 0!important;text-align:center;color:#fff!important}
+}
 .modal{display:none}
 .contact-grid.g-5{gap:0}
 @media(min-width:992px){.contact-grid>.col-lg-6{padding-right:28px}.contact-grid>.col-lg-5{padding-left:28px}}
@@ -183,4 +192,324 @@ img{max-width:100%}
     letter-spacing: 0.5px;
     color: #000;
     white-space: nowrap;
+}
+/* =========================================
+   ABOUT PAGE - FINAL DESKTOP FIX
+========================================= */
+
+.about-stage{
+    display:grid;
+    grid-template-columns:300px minmax(420px,560px) 390px;
+    grid-template-areas:
+        "left copy right"
+        "bottom bottom bottom";
+
+    justify-content:space-between;
+    align-items:center;
+
+    column-gap:5vw;
+    row-gap:54px;
+
+    padding:70px 3.5% 28px;
+
+    max-width:1600px;
+    margin:0 auto;
+}
+
+
+/* LEFT PORTRAIT */
+
+.left-art{
+    grid-area:left;
+    position:relative;
+
+    width:300px;
+    height:480px;
+}
+
+.left-art img{
+    position:absolute;
+
+    left:0;
+    top:22px;
+
+    width:300px;
+    height:435px;
+
+    object-fit:cover;
+    object-position:center;
+
+    filter:grayscale(1);
+
+    border:1px solid rgba(255,255,255,.9);
+
+    z-index:2;
+}
+
+.left-art .frame{
+    position:absolute;
+
+    left:30px;
+    top:0;
+
+    width:240px;
+    height:480px;
+
+    border:2px solid #0b0b0b;
+
+    z-index:3;
+    pointer-events:none;
+}
+
+
+/* CENTER TEXT */
+
+.center-copy{
+    grid-area:copy;
+
+    text-align:center;
+
+    align-self:center;
+}
+
+.center-copy h1{
+    margin:0 0 28px;
+
+    font-size:28px;
+
+    line-height:1.1;
+
+    font-weight:700;
+}
+
+.center-copy p{
+    margin:0 auto;
+
+    max-width:550px;
+
+    font-size:19px;
+
+    line-height:1.65;
+
+    font-weight:400;
+}
+
+
+/* RIGHT IMAGE */
+
+.right-art{
+    grid-area:right;
+
+    position:relative;
+
+    width:390px;
+    height:470px;
+
+    justify-self:end;
+}
+
+.right-art .back-one{
+    position:absolute;
+
+    right:0;
+    top:0;
+
+    width:330px;
+    height:410px;
+
+    background:#dedede;
+}
+
+.right-art .back-two{
+    position:absolute;
+
+    right:-30px;
+    top:90px;
+
+    width:330px;
+    height:380px;
+
+    background:#dedede;
+}
+
+.right-art img{
+    position:absolute;
+
+    right:35px;
+    top:35px;
+
+    width:330px;
+    height:390px;
+
+    object-fit:cover;
+    object-position:center;
+
+    z-index:2;
+
+    border:1px solid rgba(255,255,255,.75);
+}
+
+
+/* BOTTOM TEXT */
+
+.about-bottom{
+    grid-area:bottom;
+
+    margin:0 auto;
+
+    max-width:1450px;
+
+    text-align:center;
+
+    font-size:18px;
+
+    line-height:1.65;
+
+    padding:0 20px;
+}
+
+
+/* =========================================
+   ABOUT TABLET
+========================================= */
+
+@media(max-width:1200px){
+
+    .about-stage{
+        grid-template-columns:
+            260px
+            minmax(340px,1fr)
+            330px;
+
+        column-gap:3vw;
+    }
+
+    .left-art{
+        width:260px;
+        height:430px;
+    }
+
+    .left-art img{
+        width:260px;
+        height:390px;
+    }
+
+    .left-art .frame{
+        left:26px;
+        width:210px;
+        height:430px;
+    }
+
+    .right-art{
+        width:330px;
+        height:420px;
+    }
+
+    .right-art .back-one,
+    .right-art .back-two,
+    .right-art img{
+        width:285px;
+    }
+
+    .right-art .back-one{
+        height:365px;
+    }
+
+    .right-art .back-two{
+        height:340px;
+    }
+
+    .right-art img{
+        height:345px;
+    }
+
+    .center-copy p{
+        font-size:17px;
+    }
+}
+
+
+/* =========================================
+   ABOUT MOBILE
+========================================= */
+
+@media(max-width:900px){
+
+    .about-stage{
+        grid-template-columns:1fr;
+
+        grid-template-areas:
+            "left"
+            "copy"
+            "right"
+            "bottom";
+
+        justify-items:center;
+
+        padding:50px 24px 25px;
+
+        row-gap:42px;
+    }
+
+    .left-art{
+        justify-self:center;
+    }
+
+    .center-copy{
+        max-width:620px;
+    }
+
+    .right-art{
+        justify-self:center;
+    }
+
+    .about-bottom{
+        font-size:17px;
+    }
+}
+
+
+@media(max-width:560px){
+
+    .center-copy h1{
+        font-size:24px;
+    }
+
+    .center-copy p{
+        font-size:16px;
+        line-height:1.6;
+    }
+
+    .about-bottom{
+        font-size:15px;
+    }
+
+    .right-art{
+        width:300px;
+        height:390px;
+    }
+
+    .right-art .back-one,
+    .right-art .back-two,
+    .right-art img{
+        width:260px;
+    }
+
+    .right-art .back-one{
+        height:330px;
+    }
+
+    .right-art .back-two{
+        right:-8px;
+        top:70px;
+
+        height:315px;
+    }
+
+    .right-art img{
+        right:22px;
+        top:25px;
+
+        height:315px;
+    }
 }
